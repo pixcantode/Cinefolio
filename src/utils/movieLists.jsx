@@ -1,7 +1,7 @@
 export async function updateMovieList(listName, movieId, action) {
     const token = localStorage.getItem("token")
 
-    const response = await fetch("http://localhost:5000/api/lists", {
+    const response = await fetch(`${import.meta.env.VITE_API_URL}/api/lists`, {
         method: "PATCH",
         headers: {
             "Content-Type": "application/json",
@@ -27,7 +27,7 @@ export async function updateMovieList(listName, movieId, action) {
 export async function updateMovieRating(movieId, rating) {
     const token = localStorage.getItem("token")
 
-    const response = await fetch("http://localhost:5000/api/lists", {
+    const response = await fetch(`${import.meta.env.VITE_API_URL}/api/lists`, {
         method: "PATCH",
         headers: {
             "Content-Type": "application/json",

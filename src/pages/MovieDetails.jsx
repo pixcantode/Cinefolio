@@ -57,7 +57,7 @@ function MovieDetails(){
     },[movieID.id])
 
     useEffect(() => {
-    fetch(`http://localhost:5000/api/reviews/${movieID.id}`)
+    fetch(`${import.meta.env.VITE_API_URL}/api/reviews/${movieID.id}`)
         .then(res => res.json())
         .then(data => {
             console.log("Reviews response:", data)
@@ -172,8 +172,8 @@ const saveReview = async () => {
     try {
         const response = await fetch(
             isEditing
-                ? `http://localhost:5000/api/reviews/${movieID.id}`
-                : "http://localhost:5000/api/reviews",
+                ? `${import.meta.env.VITE_API_URL}/api/reviews/${movieID.id}`
+                : `${import.meta.env.VITE_API_URL}/api/reviews`,
             {
                 method: isEditing ? "PATCH" : "POST",
                 headers: {
@@ -224,7 +224,7 @@ const deleteReview = async () => {
 
     try {
         const response = await fetch(
-            `http://localhost:5000/api/reviews/${movieID.id}`,
+            `${import.meta.env.VITE_API_URL}/api/reviews/${movieID.id}`,
             {
                 method: "DELETE",
                 headers: {
