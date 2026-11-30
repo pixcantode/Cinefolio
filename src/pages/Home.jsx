@@ -73,14 +73,14 @@ function Home(){
     },[search])
 
     return(
-        <main className="bg-[#DCE3EA] min-h-screen">
-            <div className="flex flex-col justify-center items-center ">
+        <main className="bg-[#DCE3EA] min-h-screen w-full overflow-x-hidden">
+            <div className="flex flex-col justify-center items-center">
                 <div className="flex mt-5 w-full justify-center items-center">
-                    <h1 className="font-nunito text-5xl select-none mt-1 ">Your One-Stop Movie Catalogue</h1>
+                    <h1 className="font-nunito text-2xl sm:text-3xl lg:text-5xl text-center select-none mt-1 px-3">Your One-Stop Movie Catalogue</h1>
                 </div>
                 <div className="flex mt-12 items-center w-15/16 ring-2 ring-gray-500 bg-white rounded-lg shadow-md">
                     <Search className="ml-3 text-gray-500 cursor-pointer"/>
-                    <input 
+                    <input
                         type="text"
                         className="w-full placeholder-gray-300 py-2 px-4 text-xl outline-none"
                         placeholder="Search for a movie"
@@ -88,7 +88,7 @@ function Home(){
                         onChange={(e) => {setSearch(e.target.value); setLoading(true)}}
                     />
                 </div>
-                <div className="mt-7 font-nunito text-4xl">
+                <div className="mt-7 font-nunito text-xl sm:text-2xl lg:text-4xl text-center px-3">
                     <h1>{benchmark}</h1>
                 </div>
                 {loading && (
@@ -96,7 +96,7 @@ function Home(){
                         Loading movies...
                     </p>
                 )}
-                <div className="grid grid-cols-5 gap-6 mt-8">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6 mt-8 w-full px-3 sm:px-5">
                     {movies.map((movie) => (
                         <Moviecard key={movie.id} movie={movie} favourites={favourites} setFavourites={setFavourites}/>
                     ))}
