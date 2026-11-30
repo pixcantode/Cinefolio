@@ -2,7 +2,6 @@ import { Link } from "react-router-dom"
 import FavouriteButton from "./FavouriteButton"
 
 function Moviecard({movie}){
-
     return(
         <main className="relative group hover:scale-105 transition-transform duration-200 overflow-hidden w-full min-w-0">
             <Link to={`/movie/${movie.id}`} className="flex flex-col gap-1 font-nunito mt-2 shadow-lg rounded-lg cursor-pointer overflow-hidden">
